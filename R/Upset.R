@@ -691,10 +691,13 @@ comb_size = function(m, degree = NULL) {
 # comb_name(m, readable = TRUE)
 comb_name = function(m, readable = FALSE) {
 	set_on_rows = attr(m, "param")$set_on_rows
+
+	mm = m
+	class(mm) = "matrix"
 	if(set_on_rows) {
-		nm = apply(m, 2, paste, collapse = "")
+		nm = apply(mm, 2, paste, collapse = "")
 	} else {
-		nm = apply(m, 1, paste, collapse = "")
+		nm = apply(mm, 1, paste, collapse = "")
 	}
 
 	if(readable) {
@@ -927,7 +930,6 @@ t.comb_mat = function(x) {
 # m[comb_size(m) >= 3]
 "[.comb_mat" = function(x, i, j, drop = FALSE) {
 	set_on_rows = attr(x, "param")$set_on_rows
-	
 	if(set_on_rows) {
 		if(nargs() == 2) {
 			x2 = subset_by_comb_ind(x, i, 2)

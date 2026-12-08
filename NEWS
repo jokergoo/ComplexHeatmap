@@ -1,3 +1,11 @@
+
+CHANGES in VERSION 2.31.1
+
+* `comb_name()`: temporarily remove `comb_mat` class. It seems `apply()` calls `m[, i]` which recursively
+calls `subset_by_comb_ind()` -> `comb_size()` -> `comb_name()`.
+
+======================
+
 CHANGES in VERSION 2.25.2
 
 * `make_layout,HeatmapList-class`: `row_order`/`column_order` is reset if `cluster_rows`/`cluster_columns`
