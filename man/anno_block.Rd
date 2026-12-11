@@ -17,7 +17,7 @@ anno_block(align_to = NULL, gp = gpar(), labels = NULL, labels_gp = gpar(),
 
   \item{align_to}{If you don't want to create block annotation for all slices, you can specify a list of indices that cover continuously adjacent rows or columns.}
   \item{gp}{Graphic parameters.}
-  \item{labels}{Labels put on blocks.}
+  \item{labels}{One label per displayed slice, in the final slice order.}
   \item{labels_gp}{Graphic parameters for labels.}
   \item{labels_rot}{Rotation for labels.}
   \item{labels_offset}{Positions of the labels. It controls offset on y-directions for column annotation and on x-directoin for row annotation.}
@@ -26,11 +26,13 @@ anno_block(align_to = NULL, gp = gpar(), labels = NULL, labels_gp = gpar(),
   \item{width}{Width of the annotation. The value should be an absolute unit. Width is not allowed to be set for column annotation.}
   \item{height}{Height of the annotation. The value should be an absolute unit. Height is not allowed to be set for row annotation.}
   \item{show_name}{Whether show annotatio name.}
-  \item{panel_fun}{A self-defined function that draws graphics in each slice. It must have two arguments: 1. row/column indices for the  current slice and 2. a vector of levels from the split variable that correspond to current slice. When \code{graphics} is set, all other graphics parameters in \code{\link{anno_block}} are ignored.}
+  \item{panel_fun}{A self-defined function that draws graphics in each slice. It must have two arguments: 1. row/column indices for the  current slice and 2. a vector of levels from the split variable that correspond to current slice. When \code{panel_fun} is set, all other graphics parameters in \code{\link{anno_block}} are ignored.}
 
 }
 \details{
-The block annotation is used for representing slices. The length of all arguments should be 1 or the number of slices.
+Slice clustering can reorder the groups in a heatmap split. Labels and vectorized graphical parameters follow the
+displayed slice order. Use \code{panel_fun} to look up labels or colors by split level after clustering. To keep a factor
+split in its level order, set \code{cluster_row_slices = FALSE} or \code{cluster_column_slices = FALSE} in \code{\link{Heatmap}}.
 }
 \value{
 An annotation function which can be used in \code{\link{HeatmapAnnotation}}.
